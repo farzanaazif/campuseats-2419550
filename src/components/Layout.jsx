@@ -1,8 +1,8 @@
-import { Outlet } from "react-router";
-import Header from "./Header";
-import Footer from "./Footer";
+import { Outlet } from 'react-router'
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
 
-// Every route is a child of this one. <Outlet /> is where the current page appears.
+// Layout wraps every page. <Outlet /> is where the matched child route renders.
 function Layout() {
   return (
     <>
@@ -12,7 +12,7 @@ function Layout() {
       </main>
       <Footer />
     </>
-  );
+  )
 }
 
-export default Layout;
+export default Layout

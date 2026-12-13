@@ -1,3 +1,4 @@
+Base: switched to the Week 5 starter on 14 Dec 2026 (my own Week 1-4 code is at tag react-done).
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

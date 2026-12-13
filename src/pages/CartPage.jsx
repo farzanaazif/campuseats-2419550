@@ -1,41 +1,42 @@
-import { useNavigate } from "react-router";
-import { useCart } from "../hooks/useCart";
-import CartItem from "../components/CartItem";
-import CheckoutForm from "../components/CheckoutForm";
+import { useNavigate } from 'react-router'
+import { useCart } from '../hooks/useCart.js'
+import CartItem from '../components/CartItem.jsx'
+import CheckoutForm from '../components/CheckoutForm.jsx'
 
 function CartPage() {
-  const { cart, total, placeOrder } = useCart();
-  const navigate = useNavigate(); // lets code change the page
+  const { cart, total, changeQty, removeFromCart, placeOrder } = useCart()
+  const navigate = useNavigate()
 
-  // CheckoutForm calls this only when the form is valid.
-  function handleSubmitOrder(details) {
-    placeOrder(details);   // save order + empty cart
-    navigate("/orders");   // then go to My Orders
+  function handlePlaceOrder(details) {
+    placeOrder(details)
+    navigate('/orders') // move to another page from code, not from a click on a link
   }
 
   if (cart.length === 0) {
     return (
-      <div>
-        <h2 className="page-title">Your cart</h2>
-        <p className="muted">Your cart is empty. Pick something from Vendors.</p>
-      </div>
-    );
+      <section>
+        <h2 className="section-title">Your cart</h2>
+        <p className="muted">Your cart is empty. Pick something from a menu first.</p>
+      </section>
+    )
   }
 
   return (
-    <div>
-      <h2 className="page-title">Your cart</h2>
+    <section>
+      <h2 className="section-title">Your cart</h2>
       <div className="cart-layout">
         <div className="card">
-          {cart.map((line) => (
-            <CartItem key={line.item.id} line={line} />
-          ))}
-          <div className="cart-total">Total: RM {total.toFixed(2)}</div>
+          <ul className="cart-list">
+            {cart.map((line) => (
+              <CartItem key={line.item.id} line={line} onChangeQty={changeQty} onRemove={removeFromCart} />
+            ))}
+          </ul>
+          <p className="cart-total">Total: RM {total.toFixed(2)}</p>
         </div>
-        <CheckoutForm onSubmitOrder={handleSubmitOrder} />
+        <CheckoutForm onPlaceOrder={handlePlaceOrder} />
       </div>
-    </div>
-  );
+    </section>
+  )
 }
 
-export default CartPage;
+export default CartPage

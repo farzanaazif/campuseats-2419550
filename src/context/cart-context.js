@@ -1,4 +1,4 @@
-import { createContext } from "react";
+import { createContext } from 'react'
 
-// The "channel" that carries the cart. null = no provider above.
-export const CartContext = createContext(null);
+// The context object. Components read it through the useCart() hook.
+export const CartContext = createContext(null)

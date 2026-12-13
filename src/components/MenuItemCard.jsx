@@ -1,30 +1,19 @@
-// item = one menu item object, onAdd = function from App
+// MenuItemCard gets one item through props and reports clicks upward through onAdd.
 function MenuItemCard({ item, onAdd }) {
   return (
-    <div className="menu-card">
-      {/* first letter of the item name */}
-      <div className="thumb">{item.name[0]}</div>
-
-      {/* NEW: category shown as a tag (Rice, Noodles, Drinks...) */}
-      <span className="tag">{item.category}</span>
-
+    <article className="card menu-card">
+      <div className="thumb" aria-hidden="true">
+        {item.name.charAt(0)}
+      </div>
+      <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>
-      <p className="desc">{item.description}</p>
-
-      {/* toFixed(2) turns 6.0 into 6.00 */}
+      <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
-
-      {/* disabled when NOT available; ternary changes the text */}
-      <button
-        type="button"
-        className="btn"
-        disabled={!item.available}
-        onClick={() => onAdd(item)}
-      >
-        {item.available ? "Add to cart" : "Sold out"}
+      <button className="btn" disabled={!item.available} onClick={() => onAdd(item)}>
+        {item.available ? 'Add to cart' : 'Sold out'}
       </button>
-    </div>
-  );
+    </article>
+  )
 }
 
-export default MenuItemCard;
+export default MenuItemCard

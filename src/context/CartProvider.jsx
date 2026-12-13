@@ -1,67 +1,50 @@
-import { CartContext } from "./cart-context";
-import { useLocalStorage } from "../hooks/useLocalStorage";
+import { CartContext } from './cart-context.js'
+import { useLocalStorage } from '../hooks/useLocalStorage.js'
 
+// CartProvider owns the cart and the orders, and shares them with every component below it.
+// No more passing cart props through Header, pages and lists (prop drilling).
 export function CartProvider({ children }) {
-  // Both persist across refresh. Cart lines are { item, qty }.
-  const [cart, setCart] = useLocalStorage("campuseats-cart", []);
-  const [orders, setOrders] = useLocalStorage("campuseats-orders", []);
+  const [cart, setCart] = useLocalStorage('campuseats-cart', [])
+  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
 
-  // Derived values: calculated, not stored.
-  const count = cart.reduce((sum, line) => sum + line.qty, 0);
-  const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0);
-
-  // If the item is already in the cart, qty + 1, otherwise add a new line.
   function addToCart(item) {
     setCart((prev) => {
-      const existing = prev.find((line) => line.item.id === item.id);
+      const existing = prev.find((line) => line.item.id === item.id)
       if (existing) {
-        return prev.map((line) =>
-          line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line
-        );
+        return prev.map((line) => (line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line))
       }
-      return [...prev, { item, qty: 1 }];
-    });
+      return [...prev, { item, qty: 1 }]
+    })
   }
 
-  // delta is +1 or -1. A line that reaches 0 disappears.
   function changeQty(itemId, delta) {
     setCart((prev) =>
       prev
-        .map((line) =>
-          line.item.id === itemId ? { ...line, qty: line.qty + delta } : line
-        )
-        .filter((line) => line.qty > 0)
-    );
+        .map((line) => (line.item.id === itemId ? { ...line, qty: line.qty + delta } : line))
+        .filter((line) => line.qty > 0),
+    )
   }
 
   function removeFromCart(itemId) {
-    setCart((prev) => prev.filter((line) => line.item.id !== itemId));
+    setCart((prev) => prev.filter((line) => line.item.id !== itemId))
   }
 
-  // details = { name, mahallah, pickupTime } from CheckoutForm.
-  // Saves a snapshot of the cart as a new order (newest first), then empties the cart.
   function placeOrder(details) {
     const order = {
-      id: Date.now(),                       // simple unique id
-      placedAt: new Date().toISOString(),
+      id: `ord-${Date.now()}`,
+      createdAt: new Date().toISOString(),
       ...details,
-      items: cart,
-      total,
-    };
-    setOrders((prev) => [order, ...prev]);
-    setCart([]);
+      lines: cart,
+      total: cart.reduce((sum, line) => sum + line.item.price * line.qty, 0),
+    }
+    setOrders((prev) => [order, ...prev])
+    setCart([])
+    return order
   }
 
-    // Remove one order by its id (keeps every order whose id is different)
-  function removeOrder(orderId) {
-    setOrders((prev) => prev.filter((order) => order.id !== orderId));
-  }
+  const count = cart.reduce((sum, line) => sum + line.qty, 0)
+  const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
 
-  // Everything the rest of the app is allowed to use.
-  const value = {
-    cart, orders, count, total,
-    addToCart, changeQty, removeFromCart, placeOrder, removeOrder,
-  };
-
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  const value = { cart, orders, count, total, addToCart, changeQty, removeFromCart, placeOrder }
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

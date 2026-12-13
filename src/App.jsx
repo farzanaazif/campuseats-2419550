@@ -1,31 +1,39 @@
-import { BrowserRouter, Routes, Route } from "react-router";
-import { CartProvider } from "./context/CartProvider";
-import Layout from "./components/Layout";
-import HomePage from "./pages/HomePage";
-import VendorPage from "./pages/VendorPage";
-import CartPage from "./pages/CartPage";
-import OrdersPage from "./pages/OrdersPage";
-import NotFoundPage from "./pages/NotFoundPage";
+import { BrowserRouter, Routes, Route } from 'react-router'
+import { AuthProvider } from './context/AuthProvider.jsx'
+import { CartProvider } from './context/CartProvider.jsx'
+import Layout from './components/Layout.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import HomePage from './pages/HomePage.jsx'
+import VendorPage from './pages/VendorPage.jsx'
+import CartPage from './pages/CartPage.jsx'
+import OrdersPage from './pages/OrdersPage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
 
 function App() {
   return (
-    // BrowserRouter: turns on URL-based routing for everything inside.
     <BrowserRouter>
-      {/* CartProvider is inside the router so any page can use the cart */}
-      <CartProvider>
-        <Routes>
-          {/* A route without a path that has children = a layout route */}
-          <Route element={<Layout />}>
-            <Route index element={<HomePage />} />                  {/* / */}
-            <Route path="vendor/:id" element={<VendorPage />} />    {/* /vendor/abc */}
-            <Route path="cart" element={<CartPage />} />            {/* /cart */}
-            <Route path="orders" element={<OrdersPage />} />        {/* /orders */}
-            <Route path="*" element={<NotFoundPage />} />           {/* anything else */}
-          </Route>
-        </Routes>
-      </CartProvider>
+      <AuthProvider>
+        <CartProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<HomePage />} />
+              <Route path="vendor/:id" element={<VendorPage />} />
+              <Route path="login" element={<LoginPage />} />
+              <Route path="register" element={<RegisterPage />} />
+              {/* Everything inside ProtectedRoute needs a signed-in user */}
+              <Route element={<ProtectedRoute />}>
+                <Route path="cart" element={<CartPage />} />
+                <Route path="orders" element={<OrdersPage />} />
+              </Route>
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </CartProvider>
+      </AuthProvider>
     </BrowserRouter>
-  );
+  )
 }
 
-export default App;
+export default App

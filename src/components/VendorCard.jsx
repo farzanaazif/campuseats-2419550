@@ -1,30 +1,22 @@
-// Link is React Router's version of <a>. It changes the URL without reloading the page.
-import { Link } from "react-router";
+import { Link } from 'react-router'
 
-// Week 4: the only prop now is "vendor" (one object).
-// isSelected and onSelect are gone: there is no "selected vendor" state in App any more,
-// because the URL (/vendor/:id) decides which vendor is shown.
+// VendorCard is now a link to /vendor/:id instead of a button that sets state.
 function VendorCard({ vendor }) {
   return (
-    // CHANGED: <button> became <Link>.
-    // The template string builds a URL such as /vendor/2416464-kopi-dahlia
-    <Link to={`/vendor/${vendor.id}`} className="vendor-card">
-      {/* first letter of the name, inside the thumb box */}
-      <div className="thumb">{vendor.name[0]}</div>
-
-      <div className="vendor-info">
+    <Link to={`/vendor/${vendor.id}`} className="card vendor-card">
+      <div className="thumb" aria-hidden="true">
+        {vendor.name.charAt(0)}
+      </div>
+      <div>
         <h3>{vendor.name}</h3>
-        <p>{vendor.location}</p>
-        <p>Open: {vendor.openHours}</p>
-
-        {/* ternary picks the class: "status open" or "status closed" */}
-        <span className={vendor.isOpen ? "status open" : "status closed"}>
-          {/* ternary picks the text: "Open now" or "Closed" */}
-          {vendor.isOpen ? "Open now" : "Closed"}
+        <p className="muted">{vendor.location}</p>
+        <p className="muted">Open: {vendor.openHours}</p>
+        <span className={vendor.isOpen ? 'status open' : 'status closed'}>
+          {vendor.isOpen ? 'Open now' : 'Closed'}
         </span>
       </div>
     </Link>
-  );
+  )
 }
 
-export default VendorCard;
+export default VendorCard
