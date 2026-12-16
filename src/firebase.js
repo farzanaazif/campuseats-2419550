@@ -13,13 +13,6 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-/*VITE_FIREBASE_API_KEY="AIzaSyCepReD8Y8HA2y3fKaUX2w7M0k5ferKOfw"
-VITE_FIREBASE_AUTH_DOMAIN= "campuseats-2419550.firebaseapp.com"
-VITE_FIREBASE_PROJECT_ID="campuseats-2419550"
-VITE_FIREBASE_STORAGE_BUCKET="campuseats-2419550.firebasestorage.app"
-VITE_FIREBASE_MESSAGING_SENDER_ID="650928087881"
-VITE_FIREBASE_APP_ID="1:650928087881:web:db4764aa56e333efc07098"*/
-
 export const app = initializeApp(firebaseConfig)
 export const auth = getAuth(app)
 export const db = getFirestore(app)  
