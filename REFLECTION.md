@@ -28,3 +28,36 @@ never call setOrders yourself.
 1. What happened: Firestore writes were blocked shows that insufficient permissions.
 2. The cause: The test rule date had already expired - (request.time < timestamp.date(2026, 12, 3)). Thus, writes failed.
 3. Fix: Changed the rule to a future date and clicked Publish.
+
+# Week 7 reflection
+
+1. Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+- One rule: 
+    match /menu/{itemId} {
+        allow read: if true;
+        allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+    }
+- match /menu/{itemId}: This targets every menu item document inside a specific vendor's menu subcollection.
+
+- allow read: if true;: Anyone can read menu items, even if they are not logged in, so students can browse shop menus and search items by keyword.
+
+- allow write:...: This controls creating, updating, and deleting menu items such as changing price, availability, or keywords.
+
+- isAdmin(): Allows an admin to write to any menu item.
+
+- signedIn() && vendorOwner(vendorId) == request.auth.uid: Allows a logged-in user to write only if they are the owner of that specific stall.
+
+- What stops everyone else: If the user is not logged in or not an admin, and their UID does not match ownerUid, the condition fails and Firestore blocks the write with permission-denied. This prevents students or other vendors from editing a stall's menu.
+
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules? 
+- users: A user can read only their own profile, while an admin can read everyone's profile. When writing, a user can create their own document only as a student and cannot change their own role. Only an admin can change roles or delete user documents.
+
+- vendors: Anyone can read approved stalls (approved == true), while the stall owner and admins can also see unapproved ones. A signed-in user can apply to open a stall (with approved == false and themselves as ownerUid), and the owner can update their own stall without changing approved or ownerUid. Only an admin can delete a stall.
+
+- menu: Anyone can read menu items. Only an admin or the owner of that stall can add, update, or delete menu items.
+
+- orders: Only the student who placed the order, the stall owner, or an admin can read it. A student can create their own order with status 'Received' and can delete it or change pickupTime only while it is still 'Received'. The stall owner can update only the status field.
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price?What actually stops it?
+= Hiding buttons in React only hides things on the screen and it does not lock the database. A student can still open the browser console and send an updateDoc request directly to change a menu price. The real protection is Firestore security rules, which run on Google's server before any write is accepted. For menu items, the rule checks whether the logged-in user is an admin or the stall owner (ownerUid). Since a student is neither the owner nor an admin, the server rejects the request with permission-denied. So React controls what users see, while Firestore rules actually stop the change.

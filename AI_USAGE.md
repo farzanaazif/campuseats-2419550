@@ -64,3 +64,20 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 /seed so menu items included the new keywords array.
 
 - One thing the AI got wrong: 
+
+## Week 7
+
+- Tool(s):DeepSeek
+
+- What I asked for:
+- Step-by-step guidance for Week 7 lab tasks like my React/Firebase project, specifically updating AuthProvider.jsx, vendors.js, orders.js, App.jsx, MenuManager.jsx, and firestore.rules.
+- How to set up the Firestore rules playground tests.
+- How to build the Digit 0 personal feature: editing/searching menu keywords. 
+
+
+- What I kept or changed:
+- I kept the role-based authentication logic, the subscribeToVendorOrders and updateOrderStatus functions, the Firestore rules for users/vendors/menu/orders, and the KeywordEditor component in MenuManager.jsx. 
+- I changed the placeholder IDs to match my own Firestore documents.
+
+
+- One thing the AI got wrong: 
