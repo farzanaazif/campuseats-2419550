@@ -48,3 +48,19 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - I kept the CheckoutForm fix, which uses my real state variables (name, mahallah, pickupTime) and defines errors and isValid from validate().
 
 - One thing the AI got wrong: Sometimes they confused with the page that I am talking about
+
+## Week 6
+
+- Tool(s):DeepSeek
+
+- What I asked for:
+- Step-by-step guidance for Week 6 lab tasks like connecting Firestore in firebase.js, seeding demo data, building real-time hooks like useVendors and useVendor. 
+- How to accomplish the TO-DO tasks and why like that
+- How to build my personal feature: search menu by name.
+- How OrdersPage.jsx works
+
+- What I kept or changed:
+- I kept the Firestore query patterns like onSnapshot, writeBatch, where('studentUid', '==', uid), and where('keywords', 'array-contains', term) and adapted them to match my existing project files and prop names such as keeping onQty={changeQty} in CartPage.jsx. I changed the search input placeholder to just "Search menu", a simpler one compared to what AI gave. I also re-seeded Firestore via 
+/seed so menu items included the new keywords array.
+
+- One thing the AI got wrong: 
