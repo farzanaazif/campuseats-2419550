@@ -61,3 +61,27 @@ never call setOrders yourself.
 
 3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price?What actually stops it?
 = Hiding buttons in React only hides things on the screen and it does not lock the database. A student can still open the browser console and send an updateDoc request directly to change a menu price. The real protection is Firestore security rules, which run on Google's server before any write is accepted. For menu items, the rule checks whether the logged-in user is an admin or the stall owner (ownerUid). Since a student is neither the owner nor an admin, the server rejects the request with permission-denied. So React controls what users see, while Firestore rules actually stop the change.
+
+# Week 8 reflection
+
+1.  List your tests (at least 3). For each: what it checks, and what bug it would catch.
+
+- validation.test.js: Checks the checkout form rules. A valid order passes, missing fields report errors, and pickup times outside 7:00 am–10:00 pm are rejected. This catches bugs where invalid orders are submitted or opening-hour limits are wrong. 
+
+- features.test.js: Tests my personal feature. It checks a matching name, no match, upper/lower case, and an empty search. This catches bugs where search is case-sensitive or returns the wrong items. 
+
+- MenuItemCard.test.jsx: Checks that the item name and price show correctly, clicking "Add to cart" calls onAdd with the item, and sold-out items disable the button. This catches display bugs and sold-out items still being clickable. 
+
+- ProtectedRoute.test.jsx: Mocks useAuth to check that guests go to the login page while signed-in users see the orders page, preventing unauthenticated access.
+
+2. Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.
+
+- I deployed the app to Firebase Hosting under project 'campuseats-2419550'. I ran 'firebase login', then 'firebase init hosting' using my existing project, public directory 'dist', single-page app 'Yes', and GitHub 'No'. I checked that firebase.json had the rewrite rule to /index.html, added "deploy": "npm run build && firebase deploy" to package.json, and ran "npm run deploy". 
+
+- My live URL is https://campuseats-2419550.web.app. 
+
+- One problem I hit was "npm run build" failing with the error 'Identifier' 'AdminPage' has already been declared. This happened because App.jsx still had the old normal imports for 'AdminPage', 'DashboardPage', and 'SeedPage' even after I added the new lazy() imports. I fixed it by deleting the old normal imports so each page was only declared once. The build then succeeded, and the rewrite rule in firebase.json stops '/orders' from giving a 404 when refreshed.
+
+3. One decision from Weeks 5–8 you would make differently now, and why.
+
+- I did not optimize how the cart updated the menu page before. Every time a student clicked "Add to cart", the whole menu list and every menu card re-rendered, even though only the cart badge at the top changed. The React Profiler showed the update took 11.8 ms. This time, I fixed this by wrapping MenuItemCard with memo and adding useCallback and useMemo inside CartProvider. After the fix, the same click took only 2.9 ms and the menu cards skipped re-render. Thus, I would use these optimizations from the start so the app stays fast on slower phones and does not waste work on parts of the page that did not change.

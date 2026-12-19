@@ -81,3 +81,23 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 
 
 - One thing the AI got wrong: 
+
+## Week 8
+
+- Tool(s):DeepSeek
+
+- What I asked for:
+- Help finding and using the React DevTools Profiler to record before/after cart updates.
+- Help updating CartProvider.jsx with useCallback and useMemo, and wrapping MenuItemCard.jsx in React.memo.
+- Help fixing App.jsx and Layout.jsx for React.lazy and Suspense.
+- Help setting up Firebase Hosting 
+- Help in my personal feature (digit 0: search menu by name with useMemo).
+
+
+- What I kept or changed:
+- Kept the useCallback and useMemo structure in CartProvider.jsx, but adjusted property names to match my project.
+- Kept the searchMenu pure function and 4 Vitest cases in features.test.js
+- Kept validateCheckout in src/validation.js and removed the old inline validate function from CheckoutForm.jsx.
+
+- One thing the AI got wrong: 
+- When 'npm run build' failed with 'errors: [Getter/Setter]', the AI first guessed it was a Vite minify/Terser issue and suggested changing vite.config.js. The real cause was duplicate declarations in App.jsx, old static imports mixed with new lazy() imports and a broken edit in Layout.jsx. Deleting the old static imports fixed the build without changing Vite config.
