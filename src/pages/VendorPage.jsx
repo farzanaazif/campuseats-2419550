@@ -1,22 +1,35 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { searchMenu } from '../features.js'
  
 function VendorPage() {
   const { id } = useParams()
-    const [word, setWord] = useState('')
-  const { vendor, menu, loading, error } = useVendor(id, word)
+  const [word, setWord] = useState('')
+  const { vendor, menu, loading, error } = useVendor(id, '')
+
+  // Wrap the filtered list in useMemo (B4 requirement).
+  // Must be before any early return to follow React's Rules of Hooks.
+  const items = useMemo(() => {
+    if (!vendor || !menu) return []
+    // Each cart line must know its vendor, so orders can be split per vendor.
+    const mapped = menu.map((item) => ({
+      ...item,
+      vendorName: vendor.name,
+      vendorOwnerUid: vendor.ownerUid ?? null,
+    }))
+    // Filter by name (case-insensitive) using the pure function from features.js
+    return searchMenu(mapped, word)
+  }, [menu, vendor, word])
 
  
   if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={() => 
-window.location.reload()} />
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
  
-  // Each cart line must know its vendor, so orders can be split per vendor.
-  const items = menu.map((item) => ({ ...item, vendorName: vendor.name, vendorOwnerUid: vendor.ownerUid ?? null,}))
+
  
   return (
     <section>
